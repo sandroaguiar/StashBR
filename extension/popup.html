@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>StashBR</h1>
+    <span id="health" class="dot" title="Verificando o helper…"></span>
+  </header>
+
+  <div id="updateBanner" class="banner" hidden>
+    <span id="updateText">Atualização do yt-dlp disponível</span>
+    <button id="updateBtn" class="small primary">Atualizar</button>
+  </div>
+
+  <section class="card">
+    <div class="label">Salvar em</div>
+    <div class="seg" role="radiogroup">
+      <button data-mode="folder" role="radio">Pastas fixas</button>
+      <button data-mode="ask" role="radio">Perguntar sempre</button>
+    </div>
+    <div id="folders">
+      <div class="folder">
+        <span class="fkind">Vídeo</span>
+        <span id="videoPath" class="path" title="">Não definida</span>
+        <button id="pickVideo" class="small">Alterar</button>
+      </div>
+      <div class="folder">
+        <span class="fkind">Áudio</span>
+        <span id="audioPath" class="path">Igual à de vídeo</span>
+        <button id="pickAudio" class="small">Alterar</button>
+        <button id="resetAudio" class="small ghost" title="Salvar o áudio na pasta de vídeo">×</button>
+      </div>
+    </div>
+    <div id="askNote" class="note" hidden>Uma janela para escolher a pasta abre a cada download.</div>
+    <label class="fld dup">Se o arquivo já existir
+      <select id="duplicates">
+        <option value="keep">Manter o existente (não baixar de novo)</option>
+        <option value="overwrite">Substituir pelo novo</option>
+        <option value="rename">Salvar como cópia: nome (2)</option>
+      </select>
+    </label>
+  </section>
+
+  <section class="card">
+    <div class="label">Vídeo</div>
+    <div class="row">
+      <label class="fld">Resolução
+        <select id="videoQuality">
+          <option value="best">Melhor disponível</option>
+          <option value="2160">2160p (4K)</option>
+          <option value="1440">1440p</option>
+          <option value="1080">1080p</option>
+          <option value="720">720p</option>
+          <option value="480">480p</option>
+          <option value="360">360p</option>
+        </select>
+      </label>
+      <label class="fld">Formato
+        <select id="videoContainer">
+          <option value="mp4">MP4</option>
+          <option value="mkv">MKV</option>
+          <option value="webm">WEBM</option>
+          <option value="avi">AVI</option>
+        </select>
+      </label>
+    </div>
+    <div id="videoNote" class="note"></div>
+  </section>
+
+  <section class="card">
+    <div class="label">Cookies de login</div>
+    <div class="row">
+      <select id="cookieSource">
+        <option value="none">Desligado</option>
+        <option value="firefox">Firefox</option>
+        <option value="brave">Brave</option>
+        <option value="chrome">Chrome</option>
+        <option value="edge">Edge</option>
+        <option value="opera">Opera / Opera GX</option>
+        <option value="vivaldi">Vivaldi</option>
+        <option value="chromium">Chromium</option>
+        <option value="whale">Whale</option>
+        <option value="file">Arquivo cookies.txt…</option>
+      </select>
+    </div>
+    <div id="cookieFileRow" class="folder" hidden>
+      <span id="cookieFilePath" class="path">Nenhum arquivo escolhido</span>
+      <button id="pickCookieFile" class="small">Escolher</button>
+    </div>
+    <label class="check" id="cookieAlwaysRow" hidden>
+      <input type="checkbox" id="cookieAlways"> Usar em todos os downloads
+    </label>
+    <div id="cookieNote" class="note">Para vídeos com restrição de idade, só para membros ou privados. Usados apenas quando o vídeo exige login.</div>
+  </section>
+
+  <section class="card slim">
+    <div class="row">
+      <span><kbd id="kbd">Alt+Shift+D</kbd> baixa o vídeo aberto como <b id="lastFmt">MP4</b> (último usado)</span>
+      <button id="shortcuts" class="link">Alterar</button>
+    </div>
+  </section>
+
+  <section>
+    <div class="label row">Recentes <button id="clear" class="link">Limpar concluídos</button></div>
+    <ul id="jobs"></ul>
+    <div id="empty" class="note">Use <b>Baixar</b> em qualquer menu ⋮ do YouTube, no menu de botão direito do player, ou clicando com o botão direito num link de vídeo.</div>
+  </section>
+
+  <footer id="ytdlpLine" class="note"></footer>
+  <script src="popup.js"></script>
+</body>
+</html>

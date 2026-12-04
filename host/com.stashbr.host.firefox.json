@@ -1,0 +1,9 @@
+{
+  "name": "com.stashbr.host",
+  "description": "StashBR - runs Stacher7's yt-dlp",
+  "path": "host.bat",
+  "type": "stdio",
+  "allowed_extensions": [
+    "stashbr@sandroaguiar.github.io"
+  ]
+}

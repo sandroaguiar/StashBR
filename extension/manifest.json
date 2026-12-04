@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "StashBR",
+  "version": "3.0.0",
+  "description": "Baixe vídeos do YouTube na resolução e no formato escolhidos, via yt-dlp do Stacher7. Baseado no StacherQuick de WolvePlex463.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAs/qj9uyfIHKoG+u7C3QKqPP8Fd3wiFVurIvDci1K19woWHO7qzoiunAp4+CKXyVnZTL24YnHNiTNvLvQs1jwOuCzIU7UKNmBfDLwjYzEQRebMCtO1pFtd/zB6snlUdERTxtN/FnvXJQ8az3DVy3iIVwkeYtgItu2KXO18FAUJdGoWjMkKCVjkF39u0qumT8FkgGy15vzoMMHKVNZIDirEtqcZxmNQZNTcaAo7NtS4dML49/WIXLP9ykchhlgAOgssPXV8+qF4SwGDxgOKqkqfDs5ntwUB7oWgk3eCyH6EEwConAEiHgLQc8vhCsdqzrd2DgQBFyPO7aWWyXejksuVQIDAQAB",
+  "permissions": [
+    "contextMenus",
+    "nativeMessaging",
+    "storage",
+    "notifications"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://youtu.be/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "StashBR"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "commands": {
+    "download-last": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "Baixar este vídeo no último formato usado"
+    },
+    "download-mp4": {
+      "description": "Baixar este vídeo (resolução e formato definidos no popup)"
+    },
+    "download-mp3": {
+      "description": "Baixar este vídeo como MP3"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.youtube.com/*",
+        "*://m.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "stashbr@sandroaguiar.github.io",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}

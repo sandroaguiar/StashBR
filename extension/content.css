@@ -1,0 +1,126 @@
+/* Own colour tokens. Dark mode comes from data-sq-dark, which content.js sets from the
+   page's real background colour (YouTube's own flags aren't reliable). */
+:root {
+  --sq-fg: #0f0f0f; --sq-fg2: #606060; --sq-chip: rgba(0,0,0,.05); --sq-chip-hover: rgba(0,0,0,.1); --sq-row-hover: rgba(0,0,0,.08);
+  --sq-pop: #ffffff; --sq-line: rgba(0,0,0,.1); --sq-accent: #ed316e; --sq-brand: #ed316e; --sq-in: rgba(0,0,0,.04);
+}
+html[data-sq-dark] {
+  --sq-fg: #f1f1f1; --sq-fg2: #aaaaaa; --sq-chip: rgba(255,255,255,.1); --sq-chip-hover: rgba(255,255,255,.2); --sq-row-hover: rgba(255,255,255,.1);
+  --sq-pop: #282828; --sq-line: rgba(255,255,255,.1); --sq-in: rgba(255,255,255,.06);
+  --sq-brand: #f2588a;
+}
+
+/* ---------- format chips (shared) ---------- */
+.sq-chips { display: inline-flex; gap: 4px; margin-left: auto; flex: none; }
+.sq-chip {
+  border: 0; border-radius: 6px; padding: 4px 8px; cursor: pointer; line-height: 1.2;
+  font: 600 12px "Roboto", Arial, sans-serif; letter-spacing: .02em; white-space: nowrap;
+  background: var(--sq-chip); color: var(--sq-fg);
+}
+.sq-chip:hover { background: var(--sq-accent); color: #fff; }
+.sq-chip[hidden] { display: none; }
+
+/* ---------- rows in ⋮ menus ---------- */
+.sq-rows { border-top: 1px solid var(--sq-line); padding: 4px 0; }
+.sq-row {
+  display: flex; align-items: center; gap: 16px; padding: 6px 12px 6px 16px; min-height: 36px;
+  color: var(--sq-fg); font: 400 14px "Roboto", Arial, sans-serif; cursor: default;
+}
+.sq-row .sq-row-icon { display: inline-flex; width: 24px; height: 24px; flex: none; color: var(--sq-brand); }
+.sq-row .sq-row-label { white-space: nowrap; }
+/* Hover: the row lights up like YouTube's own items, and its chips step up so they stay visible on it. */
+.sq-row { transition: background .1s; }
+.sq-row:hover { background: var(--sq-row-hover); }
+.sq-row:hover .sq-chip:not(:hover) { background: var(--sq-chip-hover); }
+
+/* ---------- player right-click menu: our own card next to YouTube's (always dark) ---------- */
+.sq-ytp-card {
+  position: absolute; z-index: 2301; box-sizing: border-box; padding: 8px 0 6px;
+  background: rgba(0,0,0,.6); border-bottom: 1px solid rgba(255,255,255,.12);
+  font: 500 13px "Roboto", Arial, Helvetica, sans-serif; color: #eee; user-select: none; text-shadow: 0 0 2px rgba(0,0,0,.5);
+}
+/* YouTube's menu with our card on top: square its top corners so they join. */
+.ytp-contextmenu.sq-joined { border-top-left-radius: 0 !important; border-top-right-radius: 0 !important; }
+.sq-ytp-card[hidden] { display: none; }
+.sq-ytp-item { display: flex !important; align-items: center; height: 40px; padding: 0; cursor: default; }
+.sq-ytp-item .ytp-menuitem-icon { flex: none; display: flex; align-items: center; padding: 0 10px; }
+.sq-ytp-item .ytp-menuitem-label { flex: 1; white-space: nowrap; padding: 0 10px 0 0; color: #eee; }
+.sq-ytp-item .ytp-menuitem-icon svg { width: 24px; height: 24px; color: #f2588a; }
+.sq-ytp-item .ytp-menuitem-content { flex: none; text-align: right; white-space: nowrap; padding: 0 12px 0 0; }
+.sq-ytp-item .sq-chip { background: rgba(255,255,255,.15); color: #fff; }
+.sq-ytp-card .sq-chip { padding: 4px 7px; }
+.sq-ytp-card .sq-chips { gap: 3px; }
+.sq-ytp-item .sq-chip:hover { background: var(--sq-accent); }
+.sq-ytp-item:hover { background: rgba(255,255,255,.1); }
+.sq-ytp-item:hover .sq-chip:not(:hover) { background: rgba(255,255,255,.22); }
+
+/* ---------- clip mode: trim bar inside the player (always on dark video) ---------- */
+/* Keep the player's controls up while clipping, and swap the progress bar for ours. */
+.html5-video-player.sq-clipping .ytp-chrome-bottom,
+.html5-video-player.sq-clipping .ytp-gradient-bottom { opacity: 1 !important; }
+.html5-video-player.sq-clipping .ytp-progress-bar-container { visibility: hidden !important; }
+
+.sq-trim {
+  position: absolute; z-index: 70; height: 0; pointer-events: none;
+  font: 500 13px "Roboto", Arial, sans-serif; color: #fff; -webkit-font-smoothing: antialiased;
+}
+.sq-trim > * { pointer-events: auto; }
+
+/* the bar */
+.sq-tb-track { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; cursor: pointer; touch-action: none; }
+.sq-tb-rail { position: absolute; left: 0; right: 0; top: 9px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.25); }
+.sq-tb-fill { position: absolute; top: 9px; height: 4px; background: #ed316e; }
+.sq-tb-head { position: absolute; top: 3px; width: 2px; height: 16px; margin-left: -1px; border-radius: 1px; background: #fff; pointer-events: none; box-shadow: 0 0 3px rgba(0,0,0,.6); }
+.sq-tb-head.out { opacity: .45; }
+.sq-tb-h {
+  position: absolute; top: 0; width: 12px; height: 22px; margin-left: -6px; border-radius: 4px;
+  background: #ed316e; box-shadow: 0 1px 4px rgba(0,0,0,.5); cursor: ew-resize; touch-action: none;
+  transition: transform .12s;
+}
+.sq-tb-h::after { content: ""; position: absolute; left: 4px; top: 7px; width: 4px; height: 8px; border-left: 1px solid rgba(255,255,255,.85); border-right: 1px solid rgba(255,255,255,.85); box-sizing: border-box; }
+.sq-tb-h:hover, .sq-tb-h.drag { transform: scale(1.15); }
+
+/* the pill above it */
+.sq-tb-pill {
+  position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 10px; padding: 5px 6px 5px 6px; white-space: nowrap;
+  background: rgba(20,20,20,.82); backdrop-filter: blur(8px); border-radius: 999px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.35);
+}
+.sq-tb-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: #fff; cursor: pointer;
+}
+.sq-tb-btn svg { width: 20px; height: 20px; }
+.sq-tb-btn:hover { background: rgba(255,255,255,.14); }
+.sq-tb-play { background: #ed316e; }
+.sq-tb-play:hover { background: #f2588a; }
+.sq-tb-range { font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.sq-tb-len { color: rgba(255,255,255,.6); font-variant-numeric: tabular-nums; }
+.sq-tb-sep { width: 1px; height: 18px; background: rgba(255,255,255,.2); }
+.sq-tb-fmts { display: inline-flex; gap: 4px; }
+.sq-tb-fmt {
+  border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer;
+  font: 600 12px "Roboto", Arial, sans-serif; letter-spacing: .03em; color: #fff; background: rgba(255,255,255,.12);
+}
+.sq-tb-fmt:hover { background: #ed316e; }
+.sq-tb-close { width: 28px; height: 28px; color: rgba(255,255,255,.75); }
+.sq-tb-close svg { width: 16px; height: 16px; }
+/* small players: drop the length and tighten up */
+.sq-trim.sq-narrow .sq-tb-len, .sq-trim.sq-narrow .sq-tb-sep { display: none; }
+.sq-trim.sq-narrow .sq-tb-pill { gap: 6px; font-size: 12px; }
+.sq-trim.sq-narrow .sq-tb-fmt { padding: 5px 9px; }
+
+/* ---------- toast ---------- */
+#sq-toast {
+  position: fixed; left: 50%; bottom: 24px; z-index: 99999; transform: translate(-50%, 20px);
+  padding: 10px 16px; border-radius: 8px; background: #212121; color: #fff;
+  font: 500 14px "Roboto", Arial, sans-serif; opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s;
+}
+#sq-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- clicking the row (icon / "Stash") downloads the default video ---------- */
+.sq-row.sq-clickable, .sq-ytp-item.sq-clickable { cursor: pointer; }
+.sq-clickable .sq-row-label, .sq-clickable .ytp-menuitem-label { text-decoration: none; }
+.sq-clickable:hover .sq-row-label, .sq-clickable:hover .ytp-menuitem-label { text-decoration: underline; text-underline-offset: 3px; }
