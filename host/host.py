@@ -14,6 +14,7 @@ import struct
 import subprocess
 import sys
 import threading
+import time
 import urllib.request
 
 STACHER = os.path.join(os.path.expanduser("~"), ".stacher")
@@ -351,6 +352,7 @@ def download(msg):
     tempdir = os.path.join(os.environ.get("TEMP", folder), "stashbr-%d" % os.getpid())
     cookies = msg.get("cookies") or {}
     use_cookies_now = cookies.get("always") and cookies.get("source") not in (None, "", "none")
+    started_at = time.time()
     try:
         ok, info = run_once(msg, run_folder, tempdir, cookies if use_cookies_now else None, playlist)
         if _current["cancelled"]:
@@ -370,6 +372,12 @@ def download(msg):
             if stage:
                 log("STAGE CONTENTS:", os.listdir(stage) if os.path.isdir(stage) else "(stage folder missing)")
             files = move_out(stage, folder) if stage else info["files"]
+            if msg.get("duplicates", "keep") == "keep":
+                # yt-dlp skips a file that is already there, but with --print it does so silently
+                # (no "has already been downloaded" line). A file created before this run started
+                # was already on disk: count it as "already existed", not as a new download.
+                old = [f for f in files if created_before(f, started_at)]
+                info["existed"] = max(info["existed"], len(old))
             log("FILES:", files, "| EXISTED:", info["existed"])
             last = files[-1] if files else None
             result = {"type": "done", "file": last, "name": os.path.basename(last) if last else None, "folder": folder,
@@ -388,6 +396,17 @@ def download(msg):
         remove_dir(tempdir)
         if stage:
             remove_stage(stage)
+
+
+def created_before(path, moment):
+    """True if the file was created before `moment` (with a 2 s margin). A file yt-dlp just
+    downloaded is created during the run, also when it is moved from the temp folder."""
+    try:
+        st = os.stat(path)
+    except OSError:
+        return False
+    born = getattr(st, "st_birthtime", None) or st.st_ctime  # creation time on Windows
+    return born < moment - 2
 
 
 def unique_path(p):

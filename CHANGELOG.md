@@ -2,6 +2,13 @@
 
 Todas as mudanças relevantes do StashBR, fork do [StacherQuick](https://github.com/WolvePlex463/StacherQuick) de WolvePlex463. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o campo `version` do `extension/manifest.json`.
 
+## [Helper 3.0.1] - 2026-12-04
+
+Só o helper (`host/host.py`) mudou: a extensão continua na 3.0.0, sem nova assinatura da Mozilla.
+
+### Corrigido
+- **"Já existia" não aparecia.** Com "Manter a existente", quando o vídeo já estava na pasta, o yt-dlp pulava o download, mas em silêncio (as opções `--print` escondem a mensagem "has already been downloaded"), e o StashBR mostrava "Concluído" como se tivesse baixado de novo. Agora o helper confere a data de criação de cada arquivo: um arquivo criado antes do download começar já existia. O popup volta a mostrar "Já existia: o arquivo anterior foi mantido" e, nas listas, "N arquivos, M já existiam".
+
 ## [3.0.0] - 2026-12-03
 
 ### Alterado
